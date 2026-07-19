@@ -1,0 +1,172 @@
+body{
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff9ecf, #ffd6eb);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.contenedor{
+    text-align: center;
+    background: rgba(255,255,255,0.25);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+h1{
+    color: #ff0066;
+    font-size: 50px;
+}
+
+p{
+    color: #333;
+    font-size: 22px;
+}
+
+button{
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4081;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.1);
+    background: #e91e63;
+}
+#corazones{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.corazon{
+    position: absolute;
+    color: #ff2d75;
+    font-size: 25px;
+    animation: caer linear forwards;
+}
+
+@keyframes caer{
+    0%{
+        transform: translateY(-50px);
+        opacity: 1;
+    }
+
+    100%{
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+#mensajes{
+    position: fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+.mensaje{
+    position:absolute;
+    color:rgb(255, 255, 255);
+    font-size:28px;
+    font-weight:bold;
+    text-shadow:0 0 10px hotpink;
+    animation: aparecer 4s linear forwards;
+}
+
+@keyframes aparecer{
+
+    0%{
+        opacity:0;
+        transform:scale(.5);
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    80%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+        transform:scale(1.3);
+    }
+
+}
+.carta{
+    display: none;
+    margin: 30px auto;
+    padding: 20px;
+    max-width: 500px;
+    background: white;
+    color: #333;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,.3);
+    animation: aparecerCarta .6s ease;
+}
+
+.carta.abierta{
+    display: block;
+}
+
+@keyframes aparecerCarta{
+    from{
+        opacity:0;
+        transform:translateY(30px) scale(.9);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+.sobre{
+    font-size:90px;
+    cursor:pointer;
+    margin:25px auto;
+    width:fit-content;
+    transition:.4s;
+    animation: latido 1.8s infinite;
+}
+
+.sobre p{
+    font-size:18px;
+    color:white;
+    margin-top:10px;
+}
+
+.sobre:hover{
+    transform:scale(1.15);
+}
+
+@keyframes latido{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
